@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Supply Chain Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:20px;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+}
+
+.header{
+margin-bottom:25px;
+}
+
+.header h1{
+color:#8b5cf6;
+}
+
+.header p{
+color:#cbd5e1;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.card h3{
+margin-bottom:10px;
+color:#cbd5e1;
+}
+
+.card h1{
+color:#8b5cf6;
+}
+
+.charts{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-bottom:20px;
+}
+
+.chart-card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+}
+
+.table-card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #334155;
+text-align:left;
+}
+
+th{
+color:#8b5cf6;
+}
+
+.low-stock{
+color:#ef4444;
+font-weight:bold;
+}
+
+.good-stock{
+color:#22c55e;
+font-weight:bold;
+}
+
+@media(max-width:900px){
+
+.charts{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>📦 Supply Chain & Inventory Dashboard</h1>
+<p>Inventory Management, Supplier Analysis & Forecasting</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Inventory</h3>
+<h1>125,000</h1>
+</div>
+
+<div class="card">
+<h3>Inventory Value</h3>
+<h1>$8.5M</h1>
+</div>
+
+<div class="card">
+<h3>Total Orders</h3>
+<h1>12,450</h1>
+</div>
+
+<div class="card">
+<h3>Active Suppliers</h3>
+<h1>145</h1>
+</div>
+
+<div class="card">
+<h3>Avg Lead Time</h3>
+<h1>7 Days</h1>
+</div>
+
+<div class="card">
+<h3>Stock Alerts</h3>
+<h1>12</h1>
+</div>
+
+</div>
+
+<div class="charts">
+
+<div class="chart-card">
+<h3>Monthly Inventory Trend</h3>
+<canvas id="inventoryTrend"></canvas>
+</div>
+
+<div class="chart-card">
+<h3>Supplier Performance</h3>
+<canvas id="supplierChart"></canvas>
+</div>
+
+</div>
+
+<div class="charts">
+
+<div class="chart-card">
+<h3>Warehouse Distribution</h3>
+<canvas id="warehouseChart"></canvas>
+</div>
+
+<div class="chart-card">
+<h3>Demand Forecast</h3>
+<canvas id="forecastChart"></canvas>
+</div>
+
+</div>
+
+<div class="table-card">
+
+<h2 style="margin-bottom:15px;">
+⚠ Inventory Alerts
+</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Current Stock</th>
+<th>Reorder Level</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Laptop Pro</td>
+<td>45</td>
+<td>100</td>
+<td class="low-stock">Low Stock</td>
+</tr>
+
+<tr>
+<td>Wireless Mouse</td>
+<td>420</td>
+<td>150</td>
+<td class="good-stock">Healthy</td>
+</tr>
+
+<tr>
+<td>Monitor 27"</td>
+<td>55</td>
+<td>120</td>
+<td class="low-stock">Low Stock</td>
+</tr>
+
+<tr>
+<td>Keyboard RGB</td>
+<td>300</td>
+<td>100</td>
+<td class="good-stock">Healthy</td>
+</tr>
+
+<tr>
+<td>USB Hub</td>
+<td>35</td>
+<td>80</td>
+<td class="low-stock">Low Stock</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+// Inventory Trend
+
+new Chart(
+document.getElementById("inventoryTrend"),
+{
+type:"line",
+data:{
+labels:[
+"Jan","Feb","Mar","Apr",
+"May","Jun","Jul","Aug",
+"Sep","Oct","Nov","Dec"
+],
+datasets:[{
+label:"Inventory Units",
+data:[
+95000,
+98000,
+102000,
+105000,
+108000,
+110000,
+112000,
+115000,
+118000,
+120000,
+123000,
+125000
+],
+borderWidth:3
+}]
+}
+}
+);
+
+// Supplier Performance
+
+new Chart(
+document.getElementById("supplierChart"),
+{
+type:"bar",
+data:{
+labels:[
+"Supplier A",
+"Supplier B",
+"Supplier C",
+"Supplier D",
+"Supplier E"
+],
+datasets:[{
+label:"On-Time Delivery %",
+data:[
+98,
+95,
+92,
+88,
+90
+]
+}]
+}
+}
+);
+
+// Warehouse Distribution
+
+new Chart(
+document.getElementById("warehouseChart"),
+{
+type:"doughnut",
+data:{
+labels:[
+"Warehouse A",
+"Warehouse B",
+"Warehouse C",
+"Warehouse D"
+],
+datasets:[{
+data:[
+35,
+25,
+22,
+18
+]
+}]
+}
+}
+);
+
+// Forecast
+
+new Chart(
+document.getElementById("forecastChart"),
+{
+type:"line",
+data:{
+labels:[
+"Jan","Feb","Mar","Apr",
+"May","Jun","Jul","Aug",
+"Sep","Oct","Nov","Dec"
+],
+datasets:[
+{
+label:"Actual Demand",
+data:[
+800,850,900,920,
+950,980,1020,1050,
+1080,1120,1150,1180
+]
+},
+{
+label:"Forecast Demand",
+data:[
+820,860,890,930,
+960,990,1030,1070,
+1100,1140,1170,1200
+]
+}
+]
+}
+}
+);
+
+</script>
+
+</body>
+</html>
